@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backline Support</title>
+<meta name="description" content="Help, requirements and privacy for Backline, the Stream Deck plugin that puts a music spectrum on your keys and synced lyrics on the touch strip.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* Dark first; the light palette below swaps the same tokens. Accent colors come from the icon tile. */
+  :root {
+    --ground: #10121c;
+    --panel: #181b29;
+    --line: #2a2e42;
+    --text: #eef0f8;
+    --muted: #a3abc2;
+    --accent: #22b8f0;
+    --accent-to: #6a3be0;
+    --glow: rgba(106, 59, 224, 0.28);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ground: #f3f4fa;
+      --panel: #ffffff;
+      --line: #dde0ec;
+      --text: #161827;
+      --muted: #4f5670;
+      --accent: #0b84c4;
+      --accent-to: #5a2fd0;
+      --glow: rgba(34, 184, 240, 0.18);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.6 Figtree, system-ui, sans-serif;
+    color: var(--text);
+    /* A glow from the top instead of a flat ground. */
+    background: radial-gradient(ellipse 90% 420px at 50% -80px, var(--glow), transparent), var(--ground);
+    min-height: 100vh;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+  header { display: flex; align-items: center; gap: 20px; margin-bottom: 36px; }
+  header img { width: 88px; height: 88px; border-radius: 20px; flex: none; }
+  h1 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(90deg, var(--accent), var(--accent-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  header p { margin: 6px 0 0; color: var(--muted); }
+  section {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  h2 { margin: 0 0 10px; font-size: 20px; font-weight: 600; }
+  p { margin: 0 0 10px; }
+  p:last-child, ul:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 10px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  dl { margin: 0; }
+  dt { font-weight: 600; margin-top: 12px; }
+  dt:first-child { margin-top: 0; }
+  dd { margin: 2px 0 0; color: var(--muted); }
+  a { color: var(--accent); }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="Backline icon: five spectrum bars rising from an amp head">
+    <div>
+      <h1>Backline</h1>
+      <p>A music spectrum across your Stream Deck keys and synced lyrics on the touch strip.</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>Requirements</h2>
+    <ul>
+      <li>Windows 10 or later.</li>
+      <li>Stream Deck app 6.9 or later.</li>
+      <li>Spectrum works on any Stream Deck with keys.</li>
+      <li>Lyrics Strip needs a Stream Deck with dials and a touch strip, such as the Stream Deck +.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How It Works</h2>
+    <p>Backline follows whatever is playing in the Windows media controls, the panel that appears when you press a volume key. Spotify, browsers and most music apps show up there.</p>
+    <p>Synced lyrics come from LRCLIB, a free community lyrics database. When a song has no synced lyrics, the strip shows a waveform instead.</p>
+  </section>
+
+  <section>
+    <h2>Troubleshooting</h2>
+    <dl>
+      <dt>The bars don't move</dt>
+      <dd>Check that music is playing and that the song appears in the Windows media controls. The bars hide while nothing is playing.</dd>
+      <dt>No lyrics for a song</dt>
+      <dd>LRCLIB doesn't have synced lyrics for that song yet. Backline checks again after a day.</dd>
+      <dt>Something looks wrong after an update</dt>
+      <dd>Quit the Stream Deck app fully from the system tray, then open it again.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Privacy</h2>
+    <ul>
+      <li>Audio is analyzed on your PC and never leaves it.</li>
+      <li>To find lyrics, Backline sends the song's artist, title, album and length to LRCLIB. Lyrics are saved on your PC so each song is looked up once.</li>
+      <li>Backline needs no account and has no tracking or analytics.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Get Help</h2>
+    <p>Report a problem or ask a question by <a href="https://github.com/ShortFlip/backline-site/issues">opening an issue on GitHub</a>. Include your Stream Deck model and the app you play music from.</p>
+    <p>Purchases and refunds go through Elgato Marketplace. Contact <a href="https://help.elgato.com">Elgato support</a> about an order.</p>
+  </section>
+
+  <footer>Backline by ShortFlip</footer>
+</main>
+</body>
+</html>
